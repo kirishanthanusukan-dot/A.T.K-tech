@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚲 Sudhan Bicycle Center - Professional Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0ea5e9;
+            --primary-dark: #0284c7;
+            --secondary: #1e293b;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --gray: #64748b;
+            --gray-dark: #334155;
+            --border-radius: 12px;
+            --box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--dark) 0%, #1e293b 100%);
+            color: var(--light);
+            min-height: 100vh;
+            padding-bottom: 30px;
+        }
+
+        .header {
+            background: linear-gradient(to right, var(--secondary), var(--dark));
+            padding: 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--primary);
+            box-shadow: var(--box-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.03)"/></svg>');
+            background-size: cover;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .logo {
+            font-size: 2.8rem;
+            color: var(--primary);
+            animation: bounce 3s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            margin: 0;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            margin: 5px 0 0;
+            color: #cbd5e1;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid rgba(14, 165, 233, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.4rem;
+        }
+
+        .card h3 i {
+            font-size: 1.3rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px 15px 14px 45px;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid var(--gray-dark);
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 24px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: var(--success);
+        }
+
+        .btn-success:hover {
+            background: #0da271;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: #1e293b;
+        }
+
+        .btn-warning:hover {
+            background: #e68a00;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background: #1a2332;
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Loader */
+        .loader-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .loader {
+            width: 70px;
+            height: 70px;
+            border: 8px solid var(--gray-dark);
+            border-top: 8px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Price Display */
+        .price-display {
+            text-align: center;
+            padding: 20px;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 1px solid rgba(14, 165, 233, 0.2);
+        }
+
+        .price-label {
+            font-size: 1rem;
+            color: #94a3b8;
+            margin-bottom: 5px;
+        }
+
+        .price-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--success);
+            text-shadow: 0 2px 10px rgba(16, 185, 129, 0.3);
+        }
+
+        .cycle-code {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        /* Items List */
+        .items-container {
+            margin: 20px 0;
+            max-height: 250px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .item-row:nth-child(odd) {
+            border-left-color: var(--warning);
+        }
+
+        .item-name {
+            font-weight: 500;
+            min-width: 100px;
+        }
+
+        .item-price {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .remove-item {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            margin-left: 10px;
+        }
+
+        .remove-item:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* Total Amount */
+        .total-container {
+            background: linear-gradient(to right, var(--dark), var(--secondary));
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 25px 0;
+            border: 2px solid rgba(250, 204, 21, 0.3);
+        }
+
+        .total-label {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            margin-bottom: 5px;
+        }
+
+        .total-value {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #facc15;
+            text-shadow: 0 2px 15px rgba(250, 204, 21, 0.4);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            background: rgba(15, 23, 42, 0.7);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Price Management Table */
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .price-table th {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .price-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .price-table tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .price-input {
+            width: 100px;
+            padding: 8px 12px;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid var(--gray-dark);
+            border-radius: 6px;
+            color: white;
+            text-align: right;
+        }
+
+        .price-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .quick-action-btn {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background: var(--success);
+            color: white;
+            border-radius: 8px;
+            box-shadow: var(--box-shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            transform: translateX(150%);
+            transition: transform 0.5s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            background: var(--danger);
+        }
+
+        .notification.warning {
+            background: var(--warning);
+            color: #1e293b;
+        }
+
+        /* Stats */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        /* Search Box */
+        .search-box {
+            margin-bottom: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                padding: 0 15px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .price-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notification-text">Operation successful!</span>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo-container">
+            <div class="logo">
+                <i class="fas fa-bicycle"></i>
+            </div>
+            <div>
+                <h1>Sudhan Bicycle Center</h1>
+                <p><i class="fas fa-phone-alt"></i> Contact: 077-566-0302</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Owner Login -->
+        <div class="card" id="loginCard">
+            <h3><i class="fas fa-lock"></i> Owner Login</h3>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="username" placeholder="Enter your username">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-key"></i>
+                    <input type="password" id="password" placeholder="Enter your password">
+                </div>
+            </div>
+            <button class="btn" onclick="login()">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+        </div>
+
+        <!-- Owner Panel -->
+        <div class="card hidden" id="ownerPanel">
+            <h3><i class="fas fa-user-shield"></i> Owner Panel - Price Management</h3>
+            
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('managePrices')">Manage All Prices</button>
+                <button class="tab" onclick="switchTab('addNew')">Add New Cycle</button>
+                <button class="tab" onclick="switchTab('stats')">Statistics</button>
+            </div>
+            
+            <!-- Manage All Prices Tab -->
+            <div id="managePrices" class="tab-content active">
+                <div class="search-box">
+                    <div class="input-with-icon">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchPrice" placeholder="Search cycle code or price..." onkeyup="filterPrices()">
+                    </div>
+                </div>
+                
+                <div class="quick-actions">
+                    <button class="btn btn-success quick-action-btn" onclick="saveAllPrices()">
+                        <i class="fas fa-save"></i> Save All Changes
+                    </button>
+                    <button class="btn btn-secondary quick-action-btn" onclick="loadSampleData()">
+                        <i class="fas fa-plus"></i> Add Sample Data
+                    </button>
+                    <button class="btn btn-danger quick-action-btn" onclick="clearAllPrices()">
+                        <i class="fas fa-trash"></i> Clear All
+                    </button>
+                </div>
+                
+                <div class="items-container" style="max-height: 400px;">
+                    <table class="price-table">
+                        <thead>
+                            <tr>
+                                <th>Cycle Code</th>
+                                <th>Cycle Name</th>
+                                <th>Price (₹)</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="priceTableBody">
+                            <!-- Prices will be dynamically added here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn btn-warning" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Add New Cycle Tab -->
+            <div id="addNew" class="tab-content">
+                <div class="form-group">
+                    <label for="newCycleCode">Cycle Code (e.g., A1, A2, P1)</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-barcode"></i>
+                        <input type="text" id="newCycleCode" placeholder="Enter unique cycle code">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="newCycleName">Cycle Name/Model</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-bicycle"></i>
+                        <input type="text" id="newCycleName" placeholder="Enter cycle name/model">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="newCyclePrice">Price (₹)</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-rupee-sign"></i>
+                        <input type="number" id="newCyclePrice" placeholder="Enter price in rupees">
+                    </div>
+                </div>
+                
+                <button class="btn btn-success" onclick="addNewCycle()">
+                    <i class="fas fa-plus-circle"></i> Add New Cycle
+                </button>
+                
+                <button class="btn btn-secondary" onclick="switchTab('managePrices')">
+                    <i class="fas fa-arrow-left"></i> Back to Price List
+                </button>
+            </div>
+            
+            <!-- Statistics Tab -->
+            <div id="stats" class="tab-content">
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalCycles">0</div>
+                        <div class="stat-label">Total Cycles</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-value" id="avgPrice">₹0</div>
+                        <div class="stat-label">Average Price</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-value" id="highestPrice">₹0</div>
+                        <div class="stat-label">Highest Price</div>
+                    </div>
+                </div>
+                
+                <div style="margin: 20px 0;">
+                    <h4 style="color: var(--primary); margin-bottom: 15px;">Export/Import Data</h4>
+                    <div class="quick-actions">
+                        <button class="btn btn-success quick-action-btn" onclick="exportData()">
+                            <i class="fas fa-download"></i> Export Prices
+                        </button>
+                        <button class="btn btn-warning quick-action-btn" onclick="importData()">
+                            <i class="fas fa-upload"></i> Import Prices
+                        </button>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn btn-secondary" onclick="switchTab('managePrices')">
+                        <i class="fas fa-arrow-left"></i> Back to Price List
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Worker Panel -->
+        <div class="card">
+            <h3><i class="fas fa-tools"></i> Worker Panel</h3>
+            
+            <div class="form-group">
+                <label for="searchCode">Find Cycle Price</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchCode" placeholder="Enter cycle code (A1, A2, P1...)">
+                </div>
+            </div>
+            <button class="btn btn-warning" onclick="showPrice()">
+                <i class="fas fa-search-dollar"></i> Show Cycle Price
+            </button>
+            
+            <div id="cyclePriceDisplay" class="price-display hidden">
+                <div class="price-label">Price for cycle code: <span class="cycle-code" id="cycleCodeDisplay"></span></div>
+                <div class="price-value" id="cyclePriceValue">₹0</div>
+                <div id="cycleNameDisplay" style="color: #cbd5e1; margin-top: 5px;"></div>
+            </div>
+
+            <hr style="border-color: #334155; margin: 25px 0;">
+
+            <h4><i class="fas fa-plus-circle"></i> Extra Items</h4>
+            <div class="form-group">
+                <label for="extraName">Item Name</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-cube"></i>
+                    <input type="text" id="extraName" placeholder="e.g., Bell, Basket, Lock">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="extraPrice">Item Price (₹)</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-rupee-sign"></i>
+                    <input type="number" id="extraPrice" placeholder="Enter price">
+                </div>
+            </div>
+            <button class="btn" onclick="addExtra()">
+                <i class="fas fa-plus"></i> Add Item
+            </button>
+
+            <div class="items-container" id="itemList">
+                <!-- Extra items will be listed here -->
+            </div>
+
+            <div class="total-container">
+                <div class="total-label">Total Amount</div>
+                <div class="total-value" id="totalAmount">₹0</div>
+            </div>
+
+            <div class="form-group">
+                <label for="customerNumber">Customer WhatsApp Number</label>
+                <div class="input-with-icon">
+                    <i class="fab fa-whatsapp"></i>
+                    <input type="tel" id="customerNumber" placeholder="94XXXXXXXXX (without +)">
+                </div>
+                <small style="color: #94a3b8; display: block; margin-top: 5px;">Enter without country code (+94) or 0</small>
+            </div>
+            <button class="btn btn-success" onclick="sendBill()">
+                <i class="fab fa-whatsapp"></i> Send Bill via WhatsApp
+            </button>
+        </div>
+
+        <!-- Loader -->
+        <div class="card hidden" id="loaderCard">
+            <div class="loader-container">
+                <div class="loader"></div>
+                <p>Processing your request...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize data structure for cycle prices
+        let prices = JSON.parse(localStorage.getItem("sudhan_prices")) || {};
+        let cyclePrice = 0;
+        let extras = [];
+        let currentCycleCode = '';
+        let currentCycleName = '';
+        let priceTableData = [];
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notification-text');
+            
+            notificationText.textContent = message;
+            notification.className = `notification ${type}`;
+            
+            // Update icon based on type
+            const icon = notification.querySelector('i');
+            if (type === 'error') {
+                icon.className = 'fas fa-exclamation-circle';
+            } else if (type === 'warning') {
+                icon.className = 'fas fa-exclamation-triangle';
+            } else {
+                icon.className = 'fas fa-check-circle';
+            }
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Owner Login
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === "suthan" && password === "123") {
+                document.getElementById('loginCard').classList.add('hidden');
+                document.getElementById('ownerPanel').classList.remove('hidden');
+                document.getElementById('username').value = '';
+                document.getElementById('password').value = '';
+                showNotification('Login successful! Welcome back.', 'success');
+                refreshPriceTable(); // Load all prices on login
+                updateStats();
+            } else {
+                showNotification('Wrong username or password. Please try again.', 'error');
+            }
+        }
+
+        // Logout
+        function logout() {
+            document.getElementById('ownerPanel').classList.add('hidden');
+            document.getElementById('loginCard').classList.remove('hidden');
+            showNotification('You have been logged out.', 'warning');
+        }
+
+        // Switch tabs in owner panel
+        function switchTab(tabName) {
+            // Remove active class from all tabs and contents
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Add active class to selected tab and content
+            document.querySelector(`[onclick="switchTab('${tabName}')"]`).classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+            
+            if (tabName === 'stats') {
+                updateStats();
+            }
+        }
+
+        // Refresh and display all prices in table
+        function refreshPriceTable() {
+            const priceTableBody = document.getElementById('priceTableBody');
+            priceTableBody.innerHTML = '';
+            priceTableData = [];
+            
+            if (Object.keys(prices).length === 0) {
+                priceTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="4" style="text-align: center; padding: 40px; color: #94a3b8;">
+                            <i class="fas fa-box-open" style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>
+                            No cycle prices saved yet. Add some using the "Add New Cycle" tab.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            // Convert prices object to array and sort
+            const sortedCodes = Object.keys(prices).sort();
+            
+            sortedCodes.forEach(code => {
+                const cycle = prices[code];
+                const row = document.createElement('tr');
+                row.id = `row-${code}`;
+                row.innerHTML = `
+                    <td><strong>${code}</strong></td>
+                    <td>${cycle.name || 'Not specified'}</td>
+                    <td>
+                        <input type="number" 
+                               class="price-input" 
+                               value="${cycle.price}" 
+                               id="price-${code}"
+                               onchange="updatePrice('${code}', this.value)">
+                    </td>
+                    <td class="action-buttons">
+                        <button class="btn btn-sm btn-success" onclick="saveSinglePrice('${code}')">
+                            <i class="fas fa-save"></i> Save
+                        </button>
+                        <button class="btn btn-sm btn-warning" onclick="editCycleName('${code}')">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteCycle('${code}')">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </td>
+                `;
+                priceTableBody.appendChild(row);
+                
+                // Store in data array for filtering
+                priceTableData.push({
+                    code: code,
+                    name: cycle.name || '',
+                    price: cycle.price,
+                    element: row
+                });
+            });
+        }
+
+        // Update price in memory
+        function updatePrice(code, newPrice) {
+            if (prices[code]) {
+                prices[code].price = Number(newPrice);
+                // Highlight the row to indicate unsaved changes
+                const row = document.getElementById(`row-${code}`);
+                row.style.backgroundColor = 'rgba(245, 158, 11, 0.1)';
+            }
+        }
+
+        // Save single price
+        function saveSinglePrice(code) {
+            const priceInput = document.getElementById(`price-${code}`);
+            const newPrice = Number(priceInput.value);
+            
+            if (isNaN(newPrice) || newPrice <= 0) {
+                showNotification('Please enter a valid price (greater than 0).', 'error');
+                return;
+            }
+            
+            prices[code].price = newPrice;
+            localStorage.setItem("sudhan_prices", JSON.stringify(prices));
+            
+            // Remove highlight
+            const row = document.getElementById(`row-${code}`);
+            row.style.backgroundColor = '';
+            
+            showNotification(`Price for ${code} updated to ₹${newPrice}`, 'success');
+            updateStats();
+        }
+
+        // Save all prices at once
+        function saveAllPrices() {
+            localStorage.setItem("sudhan_prices", JSON.stringify(prices));
+            
+            // Remove all highlights
+            document.querySelectorAll('[id^="row-"]').forEach(row => {
+                row.style.backgroundColor = '';
+            });
+            
+            showNotification('All prices saved successfully!', 'success');
+            updateStats();
+        }
+
+        // Add new cycle
+        function addNewCycle() {
+            const code = document.getElementById('newCycleCode').value.trim().toUpperCase();
+            const name = document.getElementById('newCycleName').value.trim();
+            const price = document.getElementById('newCyclePrice').value;
+            
+            if (!code) {
+                showNotification('Please enter a cycle code.', 'warning');
+                return;
+            }
+            
+            if (prices[code]) {
+                showNotification(`Cycle code ${code} already exists. Please use a different code.`, 'error');
+                return;
+            }
+            
+            if (!price || isNaN(price) || Number(price) <= 0) {
+                showNotification('Please enter a valid price (greater than 0).', 'error');
+                return;
+            }
+            
+            prices[code] = {
+                name: name || `Cycle ${code}`,
+                price: Number(price)
+            };
+            
+            localStorage.setItem("sudhan_prices", JSON.stringify(prices));
+            
+            // Clear form
+            document.getElementById('newCycleCode').value = '';
+            document.getElementById('newCycleName').value = '';
+            document.getElementById('newCyclePrice').value = '';
+            
+            showNotification(`New cycle ${code} added successfully!`, 'success');
+            refreshPriceTable();
+            updateStats();
+            switchTab('managePrices');
+        }
+
+        // Edit cycle name
+        function editCycleName(code) {
+            const currentName = prices[code].name || '';
+            const newName = prompt(`Enter new name for cycle ${code}:`, currentName);
+            
+            if (newName !== null && newName.trim() !== '') {
+                prices[code].name = newName.trim();
+                localStorage.setItem("sudhan_prices", JSON.stringify(prices));
+                refreshPriceTable();
+                showNotification(`Cycle ${code} name updated.`, 'success');
+            }
+        }
+
+        // Delete cycle
+        function deleteCycle(code) {
+            if (confirm(`Are you sure you want to delete cycle ${code}? This action cannot be undone.`)) {
+                delete prices[code];
+                localStorage.setItem("sudhan_prices", JSON.stringify(prices));
+                refreshPriceTable();
+                showNotification(`Cycle ${code} deleted.`, 'warning');
+                updateStats();
+            }
+        }
+
+        // Filter prices in table
+        function filterPrices() {
+            const searchTerm = document.getElementById('searchPrice').value.toLowerCase();
+            
+            priceTableData.forEach(item => {
+                const match = item.code.toLowerCase().includes(searchTerm) || 
+                             item.name.toLowerCase().includes(searchTerm) || 
+                             item.price.toString().includes(searchTerm);
+                
+                item.element.style.display = match ? '' : 'none';
+            });
+        }
+
+        // Load sample data
+        function loadSampleData() {
+            if (Object.keys(prices).length > 0 && !confirm('This will add sample data to your existing prices. Continue?')) {
+                return;
+            }
+            
+            const sampleData = {
+                "A1": { name: "Atlas Standard", price: 8500 },
+                "A2": { name: "Atlas Deluxe", price: 9200 },
+                "P1": { name: "Hero Sprint", price: 12000 },
+                "P2": { name: "Hero Extreme", price: 13500 },
+                "K1": { name: "Kids Cycle Small", price: 5500 },
+                "K2": { name: "Kids Cycle Medium", price: 6500 },
+                "M1": { name: "Mountain Bike Basic", price: 15000 },
+                "M2": { name: "Mountain Bike Pro", price: 22000 },
+                "R1": { name: "Road Racer", price: 18000 },
+                "L1": { name: "Lady's Cycle", price: 9500 }
+            };
+            
+            // Merge sample data with existing data
+            prices = { ...sampleData, ...prices };
+            localStorage.setItem("sudhan_prices", JSON.stringify(prices));
+            
+            refreshPriceTable();
+            updateStats();
+            showNotification('Sample data loaded successfully!', 'success');
+        }
+
+        // Clear all prices
+        function clearAllPrices() {
+            if (confirm('Are you sure you want to delete ALL cycle prices? This action cannot be undone.')) {
+                prices = {};
+                localStorage.setItem("sudhan_prices", JSON.stringify(prices));
+                refreshPriceTable();
+                updateStats();
+                showNotification('All prices cleared.', 'warning');
+            }
+        }
+
+        // Update statistics
+        function updateStats() {
+            const cycles = Object.keys(prices);
+            document.getElementById('totalCycles').textContent = cycles.length;
+            
+            if (cycles.length > 0) {
+                const totalPrice = cycles.reduce((sum, code) => sum + prices[code].price, 0);
+                const avgPrice = Math.round(totalPrice / cycles.length);
+                const highestPrice = Math.max(...cycles.map(code => prices[code].price));
+                
+                document.getElementById('avgPrice').textContent = `₹${avgPrice}`;
+                document.getElementById('highestPrice').textContent = `₹${highestPrice}`;
+            } else {
+                document.getElementById('avgPrice').textContent = '₹0';
+                document.getElementById('highestPrice').textContent = '₹0';
+            }
+        }
+
+        // Export data
+        function exportData() {
+            const dataStr = JSON.stringify(prices, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `sudhan_prices_${new Date().toISOString().split('T')[0]}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            showNotification('Data exported successfully!', 'success');
+        }
+
+        // Import data
+        function importData() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            
+            input.onchange = function(event) {
+                const file = event.target.files[0];
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    try {
+                        const importedData = JSON.parse(e.target.result);
+                        if (confirm('This will replace all your current prices. Continue?')) {
+                            prices = importedData;
+                            localStorage.setItem("sudhan_prices", JSON.stringify(prices));
+                            refreshPriceTable();
+                            updateStats();
+                            showNotification('Data imported successfully!', 'success');
+                        }
+                    } catch (error) {
+                        showNotification('Error importing file. Please check the file format.', 'error');
+                    }
+                };
+                
+                reader.readAsText(file);
+            };
+            
+            input.click();
+        }
+
+        // Show Cycle Price (Worker Panel)
+        function showPrice() {
+            const searchCode = document.getElementById('searchCode').value.trim().toUpperCase();
+            
+            if (!searchCode) {
+                showNotification('Please enter a cycle code to search.', 'warning');
+                return;
+            }
+            
+            // Show loader
+            document.getElementById('loaderCard').classList.remove('hidden');
+            
+            setTimeout(() => {
+                document.getElementById('loaderCard').classList.add('hidden');
+                
+                if (prices[searchCode]) {
+                    cyclePrice = prices[searchCode].price;
+                    currentCycleCode = searchCode;
+                    currentCycleName = prices[searchCode].name;
+                    
+                    const cyclePriceDisplay = document.getElementById('cyclePriceDisplay');
+                    const cycleCodeDisplay = document.getElementById('cycleCodeDisplay');
+                    const cyclePriceValue = document.getElementById('cyclePriceValue');
+                    const cycleNameDisplay = document.getElementById('cycleNameDisplay');
+                    
+                    cycleCodeDisplay.textContent = searchCode;
+                    cyclePriceValue.textContent = `₹${cyclePrice}`;
+                    cycleNameDisplay.textContent = currentCycleName;
+                    cyclePriceDisplay.classList.remove('hidden');
+                    
+                    showNotification(`Price for ${searchCode} found!`, 'success');
+                } else {
+                    document.getElementById('cyclePriceDisplay').classList.add('hidden');
+                    showNotification(`Cycle code "${searchCode}" not found in database.`, 'warning');
+                    cyclePrice = 0;
+                    currentCycleCode = '';
+                    currentCycleName = '';
+                }
+                
+                calculateTotal();
+            }, 800);
+        }
+
+        // Add Extra Item
+        function addExtra() {
+            const extraName = document.getElementById('extraName').value.trim();
+            const extraPrice = document.getElementById('extraPrice').value;
+            
+            if (!extraName || !extraPrice) {
+                showNotification('Please enter both item name and price.', 'warning');
+                return;
+            }
+            
+            if (isNaN(extraPrice) || Number(extraPrice) <= 0) {
+                showNotification('Please enter a valid price (greater than 0).', 'error');
+                return;
+            }
+            
+            extras.push({
+                name: extraName,
+                price: Number(extraPrice),
+                id: Date.now() // Unique ID for removal
+            });
+            
+            document.getElementById('extraName').value = '';
+            document.getElementById('extraPrice').value = '';
+            
+            renderExtras();
+            showNotification(`"${extraName}" added to the list.`, 'success');
+        }
+
+        // Render Extra Items
+        function renderExtras() {
+            const itemList = document.getElementById('itemList');
+            itemList.innerHTML = '';
+            
+            if (extras.length === 0) {
+                itemList.innerHTML = '<div style="text-align: center; color: #94a3b8; padding: 20px;">No extra items added yet.</div>';
+                calculateTotal();
+                return;
+            }
+            
+            extras.forEach((item, index) => {
+                const itemRow = document.createElement('div');
+                itemRow.className = 'item-row';
+                itemRow.innerHTML = `
+                    <div class="item-name">${item.name}</div>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div class="item-price">₹${item.price}</div>
+                        <button class="remove-item" onclick="removeExtra(${item.id})">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `;
+                itemList.appendChild(itemRow);
+            });
+            
+            calculateTotal();
+        }
+
+        // Remove Extra Item
+        function removeExtra(id) {
+            extras = extras.filter(item => item.id !== id);
+            renderExtras();
+            showNotification('Item removed from the list.', 'warning');
+        }
+
+        // Calculate Total
+        function calculateTotal() {
+            let total = cyclePrice;
+            extras.forEach(item => {
+                total += item.price;
+            });
+            
+            document.getElementById('totalAmount').textContent = `₹${total}`;
+        }
+
+        // Send Bill via WhatsApp
+        function sendBill() {
+            const customerNumber = document.getElementById('customerNumber').value.trim();
+            
+            if (!customerNumber) {
+                showNotification('Please enter customer WhatsApp number.', 'warning');
+                return;
+            }
+            
+            // Validate number (Sri Lankan numbers)
+            const phoneRegex = /^[1-9][0-9]{8}$/;
+            if (!phoneRegex.test(customerNumber)) {
+                showNotification('Please enter a valid 9-digit phone number without 0 or +94.', 'error');
+                return;
+            }
+            
+            if (cyclePrice === 0 && extras.length === 0) {
+                showNotification('Please add at least one item (cycle or extra) to create a bill.', 'warning');
+                return;
+            }
+            
+            let message = "🚲 *Sudhan Bicycle Center* 🚲\n\n";
+            message += "Your Purchase Details:\n";
+            message += "----------------------\n";
+            
+            if (cyclePrice > 0) {
+                message += `• ${currentCycleName || 'Cycle'} (Code: ${currentCycleCode}): ₹${cyclePrice}\n`;
+            }
+            
+            extras.forEach(item => {
+                message += `• ${item.name}: ₹${item.price}\n`;
+            });
+            
+            message += "----------------------\n";
+            
+            const total = cyclePrice + extras.reduce((sum, item) => sum + item.price, 0);
+            message += `*Total Amount: ₹${total}*\n\n`;
+            message += "Thank you for your purchase! 🎉\n";
+            message += "Visit us again!\n\n";
+            message += "Contact: 077-566-0302";
+            
+            // Encode message for URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Open WhatsApp with the message
+            window.open(`https://wa.me/94${customerNumber}?text=${encodedMessage}`, '_blank');
+            
+            showNotification('WhatsApp bill sent successfully!', 'success');
+            
+            // Clear customer number field
+            document.getElementById('customerNumber').value = '';
+        }
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add some sample data if none exists
+            if (Object.keys(prices).length === 0) {
+                loadSampleData();
+            }
+            
+            // Set up enter key functionality
+            document.getElementById('password').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') login();
+            });
+            
+            document.getElementById('searchCode').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') showPrice();
+            });
+            
+            document.getElementById('extraPrice').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') addExtra();
+            });
+            
+            document.getElementById('customerNumber').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') sendBill();
+            });
+            
+            document.getElementById('newCyclePrice').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') addNewCycle();
+            });
+            
+            // Initial render
+            renderExtras();
+            updateStats();
+        });
+    </script>
+</body>
+</html>
